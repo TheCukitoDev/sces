@@ -1,0 +1,41 @@
+{
+  "name": "sces",
+  "private": true,
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "format": "turvo run format",
+    "check-types": "turbo run check-types",
+    "lint-staged": "pnpm dlx lint-staged"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.2",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "oxlint": "^1.16.0",
+    "turbo": "^2.5.6",
+    "typescript": "5.9.2",
+    "ultracite": "^5.3.7"
+  },
+  "packageManager": "pnpm@10.17.0",
+  "engines": {
+    "node": ">=18",
+    "cargo": ">=1.89.0"
+  },
+  "license": "Apache-2.0",
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "pnpm dlx ultracite fix"
+    ],
+    "*.{js,mjs,cjs,jsx,ts,mts,cts,tsx,vue,astro,svelte}": [
+      "oxlint"
+    ],
+    "*.{rs}": [
+      "cargo fmt --all -- --check"
+    ],
+    "*.{toml}": [
+      "taplo fmt -"
+    ]
+  }
+}

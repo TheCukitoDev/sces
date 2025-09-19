@@ -1,0 +1,15 @@
+{
+  "name": "server",
+  "version": "0.0.0",
+  "description": "SCES email server",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "run": "cargo run",
+    "lint": "cargo clippy",
+    "build": "cargo build",
+    "build:release": "cargo build --release",
+    "format": "cargo fmt --all -- --check"
+  },
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.17.0"
+}
